@@ -788,12 +788,14 @@
     .vis-3 { background: linear-gradient(145deg, #201520 0%, #3d1f35 50%, #201520 100%); }
     .vis-4 { background: linear-gradient(145deg, #201a10 0%, #3d3015 50%, #201a10 100%); }
     .vis-5 { background: linear-gradient(145deg, #101520 0%, #1f2d40 50%, #101520 100%); }
+    .vis-6 { background: linear-gradient(145deg, #101d20 0%, #193b42 50%, #101d20 100%); }
 
     [data-theme="light"] .vis-1 { background: linear-gradient(145deg, #f0eaf8 0%, #e0d0f0 50%, #f0eaf8 100%); }
     [data-theme="light"] .vis-2 { background: linear-gradient(145deg, #e8f0f8 0%, #d0e4f5 50%, #e8f0f8 100%); }
     [data-theme="light"] .vis-3 { background: linear-gradient(145deg, #f8e8f0 0%, #f0d0e4 50%, #f8e8f0 100%); }
     [data-theme="light"] .vis-4 { background: linear-gradient(145deg, #f8f0e0 0%, #f5e8c0 50%, #f8f0e0 100%); }
     [data-theme="light"] .vis-5 { background: linear-gradient(145deg, #e0e8f8 0%, #c8d8f5 50%, #e0e8f8 100%); }
+    [data-theme="light"] .vis-6 { background: linear-gradient(145deg, #e4f4f6 0%, #c6e6eb 50%, #e4f4f6 100%); }
 
     /* ============================================
        COMMAND HUB SECTION
@@ -1507,11 +1509,13 @@
     .vis-3 { background: linear-gradient(145deg, rgba(32,21,32,.35) 0%, rgba(61,31,53,.5) 50%, rgba(32,21,32,.35) 100%); }
     .vis-4 { background: linear-gradient(145deg, rgba(32,26,16,.35) 0%, rgba(61,48,21,.5) 50%, rgba(32,26,16,.35) 100%); }
     .vis-5 { background: linear-gradient(145deg, rgba(16,21,32,.35) 0%, rgba(31,45,64,.5) 50%, rgba(16,21,32,.35) 100%); }
+    .vis-6 { background: linear-gradient(145deg, rgba(16,29,32,.35) 0%, rgba(25,59,66,.5) 50%, rgba(16,29,32,.35) 100%); }
     [data-theme="light"] .vis-1 { background: linear-gradient(145deg, rgba(240,234,248,.45) 0%, rgba(224,208,240,.6) 50%, rgba(240,234,248,.45) 100%); }
     [data-theme="light"] .vis-2 { background: linear-gradient(145deg, rgba(232,240,248,.45) 0%, rgba(208,228,245,.6) 50%, rgba(232,240,248,.45) 100%); }
     [data-theme="light"] .vis-3 { background: linear-gradient(145deg, rgba(248,232,240,.45) 0%, rgba(240,208,228,.6) 50%, rgba(248,232,240,.45) 100%); }
     [data-theme="light"] .vis-4 { background: linear-gradient(145deg, rgba(248,240,224,.45) 0%, rgba(245,232,192,.6) 50%, rgba(248,240,224,.45) 100%); }
     [data-theme="light"] .vis-5 { background: linear-gradient(145deg, rgba(224,232,248,.45) 0%, rgba(200,216,245,.6) 50%, rgba(224,232,248,.45) 100%); }
+    [data-theme="light"] .vis-6 { background: linear-gradient(145deg, rgba(228,244,246,.45) 0%, rgba(198,230,235,.6) 50%, rgba(228,244,246,.45) 100%); }
 
     /* ---- Refraction (Chromium only; class added by script) ---- */
     html.has-refraction .nav-container,
@@ -1946,17 +1950,56 @@
       .footer-wrap{grid-template-columns:1fr}
     }
     img,video,iframe{max-width:100%}
+
+    /* ============================================
+       ANIMATED GRADIENT BACKDROP (DARK & LIGHT)
+       ============================================ */
+    .msh-gradient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 12%, rgba(201, 169, 110, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 65% at 88% 20%, rgba(56, 120, 210, 0.20), transparent 60%),
+        radial-gradient(ellipse 75% 70% at 55% 92%, rgba(138, 79, 168, 0.18), transparent 65%),
+        linear-gradient(135deg, #0b0c10 0%, #11131a 42%, #0c0f16 100%);
+      background-size: 160% 160%;
+      animation: mshGradientShift 22s ease-in-out infinite alternate;
+    }
+
+    [data-theme="light"] .msh-gradient-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 12%, rgba(201, 169, 110, 0.28), transparent 60%),
+        radial-gradient(ellipse 70% 65% at 88% 20%, rgba(110, 168, 235, 0.26), transparent 60%),
+        radial-gradient(ellipse 75% 70% at 55% 92%, rgba(226, 198, 155, 0.34), transparent 65%),
+        linear-gradient(135deg, #f8f5ef 0%, #efe9de 48%, #e9eef6 100%);
+      background-size: 160% 160%;
+    }
+
+    @keyframes mshGradientShift {
+      0%   { background-position: 0% 0%; }
+      50%  { background-position: 100% 45%; }
+      100% { background-position: 25% 100%; }
+    }
+
+    /* Magnetic cursor button motion */
+    .btn-gold, .btn-outline, .btn-pricing, .nav-trial, .jk-tab, .theme-toggle {
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.3s var(--ease),
+                  border-color 0.3s var(--ease),
+                  box-shadow 0.3s var(--ease),
+                  color 0.3s var(--ease);
+    }
+
   </style>
+<link rel="stylesheet" href="./theme.css">
+<script src="./theme.js" defer></script>
 </head>
 <body>
-
-  <div class="bg-atmosphere" aria-hidden="true">
-    <span class="blob blob-1"></span>
-    <span class="blob blob-2"></span>
-    <span class="blob blob-3"></span>
-  </div>
-
-  <img class="bg-serpent" id="bgSerpent" src="msh-serpent-logo.png" alt="" aria-hidden="true">
+  <div class="msh-gradient-bg" aria-hidden="true"></div>
+<img class="bg-serpent" id="bgSerpent" src="msh-serpent-logo.png" alt="" aria-hidden="true">
   <img class="cursor-serpent" id="cursorSerpent" src="msh-serpent-logo.png" alt="" aria-hidden="true">
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2053,7 +2096,7 @@
       <p class="section-label">Flagship Tools</p>
       <h2 class="section-title">The MSH Suite</h2>
       <div class="divider"></div>
-      <p class="section-subtitle">Five flagship tools that cover everything from stone placement to metal reporting — built to replace hours of manual work with seconds of precision.</p>
+      <p class="section-subtitle">Six flagship tools that cover everything from stone placement to metal reporting and zero-GPU browser review — built to replace hours of manual work with seconds of precision.</p>
     </div>
 
     <div class="plugin-grid">
@@ -2061,7 +2104,7 @@
       <!-- Azure Cutter Pro -->
       <div class="plugin-card reveal">
         <div class="plugin-content">
-          <div class="plugin-number">01 / 05</div>
+          <div class="plugin-number">01 / 06</div>
           <span class="plugin-tag">
             <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
             Hero Tool
@@ -2095,7 +2138,7 @@
       <!-- Auto Pave Pro -->
       <div class="plugin-card reveal">
         <div class="plugin-content">
-          <div class="plugin-number">02 / 05</div>
+          <div class="plugin-number">02 / 06</div>
           <span class="plugin-tag">
             <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="6,1 11,11 1,11"/></svg>
             Most Popular
@@ -2142,7 +2185,7 @@
       <!-- Pave Planner Pro -->
       <div class="plugin-card reveal">
         <div class="plugin-content">
-          <div class="plugin-number">03 / 05</div>
+          <div class="plugin-number">03 / 06</div>
           <span class="plugin-tag">
             <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>
             Advanced
@@ -2180,7 +2223,7 @@
       <!-- Super Smart Sweep -->
       <div class="plugin-card reveal">
         <div class="plugin-content">
-          <div class="plugin-number">04 / 05</div>
+          <div class="plugin-number">04 / 06</div>
           <span class="plugin-tag">
             <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M6 1L11 6L6 11L1 6Z"/></svg>
             Metal Work
@@ -2211,7 +2254,7 @@
       <!-- Metal Reports -->
       <div class="plugin-card reveal">
         <div class="plugin-content">
-          <div class="plugin-number">05 / 05</div>
+          <div class="plugin-number">05 / 06</div>
           <span class="plugin-tag">
             <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="2"/></svg>
             Production
@@ -2239,6 +2282,29 @@
             <circle cx="155" cy="59" r="4" fill="rgba(201,169,110,0.5)"/>
             <rect x="138" y="35" width="14" height="7" rx="1" stroke="rgba(201,169,110,0.4)" stroke-width="1" fill="rgba(201,169,110,0.08)"/>
             <text x="155" y="96" text-anchor="middle" font-size="7.5" fill="rgba(201,169,110,0.4)" font-family="monospace">8K Export</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- MSH Real View -->
+      <div class="plugin-card reveal">
+        <div class="plugin-content">
+          <div class="plugin-number">06 / 06</div>
+          <span class="plugin-tag">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
+            Hero · Zero-GPU Web
+          </span>
+          <h3 class="plugin-name">MSH Real View</h3>
+          <p class="plugin-desc">Browser-based 3D jewellery review with zero GPU required — works on any phone, tablet, or PC. Import 3DM, GLB, GLTF, OBJ, STL, PLY, FBX, or 3MF files, iterate on layer-based metal and gemstone presets with HDRI lighting and AgX / ACES Filmic tone mapping, and export orthographic ZIP stills or 360° turntable videos in seconds.</p>
+          <a href="https://msh-real-view.onrender.com/" class="plugin-link" target="_blank" rel="noopener noreferrer">Launch MSH Real View →</a>
+        </div>
+        <div class="plugin-visual vis-6">
+          <svg width="200" height="140" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="18" width="152" height="96" rx="8" stroke="rgba(201,169,110,0.55)" stroke-width="1.3" fill="rgba(201,169,110,0.06)"/>
+            <circle cx="100" cy="66" r="24" stroke="rgba(201,169,110,0.75)" stroke-width="1.4" fill="rgba(201,169,110,0.12)"/>
+            <ellipse cx="100" cy="66" rx="38" ry="11" stroke="rgba(201,169,110,0.45)" stroke-width="1" stroke-dasharray="3 2"/>
+            <polygon points="100,48 114,66 100,84 86,66" stroke="rgba(232,201,154,0.85)" stroke-width="1.2" fill="rgba(201,169,110,0.16)"/>
+            <text x="100" y="131" text-anchor="middle" font-size="8.5" fill="rgba(201,169,110,0.65)" font-family="monospace">360° · ZERO-GPU WEB</text>
           </svg>
         </div>
       </div>
@@ -3452,6 +3518,33 @@
         }
       });
     });
+  </script>
+
+  <script>
+    /* ----- MAGNETIC CURSOR BUTTONS ----- */
+    (function () {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const targets = document.querySelectorAll('.btn-gold, .btn-outline, .btn-pricing, .nav-trial, .theme-toggle');
+      targets.forEach((btn) => {
+        const strength = btn.classList.contains('theme-toggle') ? 0.22 : 0.32;
+        const maxShift = btn.classList.contains('theme-toggle') ? 8 : 14;
+
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = Math.max(-maxShift, Math.min(maxShift, (e.clientX - cx) * strength));
+          const dy = Math.max(-maxShift, Math.min(maxShift, (e.clientY - cy) * strength));
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.03)`;
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    })();
   </script>
 </body>
 </html>

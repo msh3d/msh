@@ -1,0 +1,143 @@
+/* MSH Studio — Unified Glassmorphic 3D Design System (Single Source of Truth) */
+:root {
+  --bg: #0c0c0e;
+  --surface: #121216;
+  --card: rgba(22, 22, 28, 0.72);
+  --card-solid: #16161a;
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f0ede8;
+  --text2: #a8a29c;
+  --gold: #c9a96e;
+  --gold-lt: #e8c99a;
+  --glass-k: 0.72;
+  --blur: 18px;
+  --shadow-3d: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --radius-card: 20px;
+  --radius-pill: 999px;
+}
+
+:root[data-theme="light"] {
+  --bg: #faf9f7;
+  --surface: #f2efe9;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-solid: #ffffff;
+  --border: rgba(26, 23, 20, 0.13);
+  --text: #1a1714;
+  --text2: #625c56;
+  --gold: #9a7340;
+  --gold-lt: #c9a96e;
+  --shadow-3d: 0 14px 36px rgba(26, 23, 20, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 12% -6%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 65%),
+    radial-gradient(760px 480px at 92% 8%, rgba(120, 165, 255, 0.10), transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  font-weight: 300;
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.25s ease;
+}
+
+
+/* Unified Glass Header */
+.msh-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  background: color-mix(in srgb, var(--surface) calc(var(--glass-k) * 100%), transparent);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.msh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+.msh-brand img { width: 28px; height: 28px; object-fit: contain; border-radius: 50%; }
+
+.msh-controls { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.msh-btn, .msh-back {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.msh-btn:hover, .msh-back:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+/* Sub-page reading shell (replaces legacy pages.css layout) */
+.msh-main {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+.msh-glass-card, .release {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px 32px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-3d);
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+.msh-glass-card:hover, .release:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+
+h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(34px, 5.5vw, 52px); line-height: 1.1; margin-bottom: 8px; }
+.meta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; }
+h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 26px; margin: 28px 0 10px; }
+p, li { color: var(--text2); margin-bottom: 12px; }
+ul { padding-left: 22px; }
+a { color: var(--gold); }
+a:hover { color: var(--gold-lt); }
+
+.msh-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(var(--blur));
+  background: color-mix(in srgb, var(--surface) calc(var(--glass-k) * 85%), transparent);
+  padding: 26px 28px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text2);
+}
+.msh-footer a { margin: 0 10px; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-glass-card, .release, .msh-btn { transition: none !important; transform: none !important; }
+}
