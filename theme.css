@@ -141,3 +141,7 @@ a:hover { color: var(--gold-lt); }
 @media (prefers-reduced-motion: reduce) {
   .msh-glass-card, .release, .msh-btn { transition: none !important; transform: none !important; }
 }
+
+.nav-links,.nav-links li,.nav-links a{align-items:center!important;line-height:1!important;}
+
+.nav-container{max-width:none!important;width:100%!important;overflow:visible!important;}.nav-links{flex-wrap:nowrap!important;}.nav-links a,.nav-trial{white-space:nowrap!important;line-height:1!important;}

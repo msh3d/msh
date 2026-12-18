@@ -1718,6 +1718,105 @@
       pointer-events: none !important;
     }
 
+
+    /* ============================================
+       FULL-WIDTH MONITOR & ASPECT-RATIO ADAPTIVE NAV
+       ============================================ */
+    nav {
+      top: 10px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 0 clamp(12px, 1.5vw, 28px);
+    }
+    .nav-container {
+      width: 100%;
+      max-width: none !important;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 1.6vw, 28px) !important;
+      height: clamp(54px, 4vw, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4vw, 24px);
+      overflow: visible !important;
+      border-radius: var(--radius-pill);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1vw, 16px);
+      flex-shrink: 0;
+    }
+    .logo, .logo-text, .rhino-compute-link, .nav-actions, .nav-trial, .theme-toggle {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 1.5vw, 30px);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+    .nav-links li {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      height: auto;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      height: auto;
+      padding: 6px 2px;
+      font-size: clamp(11px, 0.85vw, 13.5px);
+      line-height: 1;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-trial {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 clamp(14px, 1.2vw, 22px);
+      font-size: clamp(10px, 0.75vw, 11.5px);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .plugins-section,
+    .command-categories,
+    .jewelkit-section,
+    .features-grid,
+    .pricing-grid,
+    .contact-grid,
+    .footer-wrap,
+    .footer-bottom,
+    .video-wrapper,
+    .demo-row,
+    .about-card,
+    .faq-list,
+    .trust-strip {
+      max-width: min(1760px, 96vw) !important;
+      width: 100%;
+    }
+    @media (max-aspect-ratio: 4/3) and (min-width: 701px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 10.5px; letter-spacing: 0.03em; }
+      .rhino-compute-link { display: none; }
+    }
+    @media (max-width: 1080px) and (min-width: 701px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 10px; letter-spacing: 0.02em; }
+      .rhino-compute-link { display: none; }
+    }
+
   </style>
 <link rel="stylesheet" href="./theme.css">
 <script src="./theme.js" defer></script>
