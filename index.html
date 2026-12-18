@@ -1728,6 +1728,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#plugins">Plugins for Rhino 3D</a></li>
         <li><a href="#commands">Commands</a></li>
+        <li><a href="#msh-real-view">Real View</a></li>
         <li><a href="#jewelkit">Jewelkit</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#pricing">Pricing</a></li>
@@ -1791,6 +1792,19 @@
       <h2 class="section-title">The MSH Suite</h2>
       <div class="divider"></div>
       <p class="section-subtitle">Six flagship tools that cover everything from stone placement to metal reporting and zero-GPU browser review — built to replace hours of manual work with seconds of precision.</p>
+    </div>
+
+    
+    <div id="realview-spotlight" style="margin:0 auto 48px;max-width:1200px;padding:22px 28px;border-radius:20px;border:1px solid rgba(232,201,154,0.55);background:linear-gradient(135deg,rgba(25,155,175,0.22),rgba(201,169,110,0.16));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#e8c99a;margin-bottom:4px;">06 / 06 · Featured Browser Release</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#f7f4ee;line-height:1.15;">MSH Real View — Zero-GPU Browser 3D Jewellery Viewer</div>
+        <div style="font-size:14px;color:#d4cec4;margin-top:4px;">Inspect 3DM, GLB, OBJ, STL, 3MF &amp; FBX with HDRI lighting, AgX/ACES tone mapping, orthographic ZIP stills &amp; 360° turntable export.</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="msh-real-view.html" class="btn-outline" style="padding:11px 22px;font-size:12px;">Real View Page</a>
+        <a href="https://msh-real-view.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding:11px 22px;font-size:12px;">Launch Real View →</a>
+      </div>
     </div>
 
     <div class="plugin-grid">
@@ -2773,7 +2787,17 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    const revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(el => {
+      revealObserver.observe(el);
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.15) el.classList.add('visible');
+    });
+    window.addEventListener('scroll', () => {
+      revealEls.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.05) el.classList.add('visible');
+      });
+    }, { passive: true });
 
 
 
