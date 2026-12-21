@@ -488,114 +488,62 @@
     /* ============================================
        3D VIEWER EMBED WRAPPER (PAGE CSS)
        ============================================ */
-    .viewer-embed-wrapper {
-      margin: 0 auto 48px;
-      max-width: 1200px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      background: var(--bg-card);
-    }
+   .viewer-embed-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0c0c0e;
+  box-shadow: var(--shadow-card);
+}
 
-    .viewer-embed-wrapper::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      padding: 1px;
-      border-radius: inherit;
-      background: linear-gradient(135deg, var(--accent-gold) 0%, transparent 50%, var(--accent-gold) 100%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.35;
-      z-index: 1;
-      pointer-events: none;
-    }
+.viewer-embed-wrapper iframe {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
 
-    .viewer-embed-wrapper iframe {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      min-height: 420px;
-      border: 0;
-      display: block;
-    }
+/* On iPhone/WebKit, hide the broken iframe frame and show a clean poster card instead */
+@supports (-webkit-touch-callout: none) {
+  .viewer-embed-wrapper iframe { display: none; }
+  .viewer-poster { position: relative; aspect-ratio: 16 / 10; min-height: 320px; }
+}
 
-    .viewer-embed-fallback {
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-      background: var(--bg-surface);
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
+@supports not (-webkit-touch-callout: none) {
+  .viewer-poster { display: none; }
+}
 
-    @media (max-width: 768px) {
-      .viewer-embed-wrapper,
-      .viewer-embed-wrapper:hover {
-        transform: none !important;
-      }
-    }
+.viewer-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.55);
+}
 
-    .video-section { background: var(--bg-surface); padding: 120px 32px; text-align: center; transition: var(--transition-theme); }
-    .video-section .section-header { margin-bottom: 60px; }
+.viewer-poster-overlay {
+  position: inset;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle, rgba(12,12,14,0.25) 0%, rgba(12,12,14,0.72) 100%);
+}
 
-    .video-wrapper {
-      max-width: 1000px;
-      margin: 0 auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      position: relative;
-    }
-
-    .video-wrapper iframe,
-    .video-wrapper video { width: 100%; aspect-ratio: 16/9; border: none; display: block; object-fit: cover; }
-
-    .plugins-section { padding: 140px 32px; max-width: 1200px; margin: 0 auto; }
-    .plugins-section .section-header { text-align: center; margin-bottom: 64px; }
-    .plugin-grid { display: grid; gap: 20px; }
-
-    .plugin-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-card);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
-      position: relative;
-    }
-
-    .plugin-card:nth-child(even) .plugin-content { order: 2; }
-    .plugin-card:nth-child(even) .plugin-visual { order: 1; }
-    .plugin-content { padding: 64px 60px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
-    .plugin-number { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.15em; margin-bottom: 20px; }
-
-    .plugin-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--tag-bg);
-      color: var(--tag-color);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      width: fit-content;
-    }
+.viewer-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold-lt);
+}
 
     .plugin-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 18px; color: var(--text-primary); }
     .plugin-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 32px; font-weight: 300; }
