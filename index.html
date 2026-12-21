@@ -2,28 +2,134 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iframe Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>iOS iFrame Variations Test</title>
   <style>
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #111;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d0f14;
+      color: #f3efe6;
     }
-    iframe {
-      width: 100%;
-      height: 100vh;
-      border: 0;
-      display: block;
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.lead { font-size: 13px; color: #b8b2a6; margin: 0 0 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
     }
+    .card {
+      background: #161922;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .card-head strong { color: #e8c99a; }
+    .status { font-family: ui-monospace, monospace; font-size: 11px; color: #9aa3b2; }
+    .frame-box { width: 100%; height: 280px; background: #222; position: relative; }
+    .frame-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* Variation helpers */
+    .v-gpu iframe {
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    .v-fixed-px iframe { width: 360px; height: 280px; max-width: 100%; }
+    .v-isolate { isolation: isolate; }
+    .v-no-aspect iframe { aspect-ratio: auto; }
+    .v-scroll { overflow: auto; -webkit-overflow-scrolling: touch; }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4&amp;embed=1"
-    title="MSH Real View 3D Model Embed"
-    allow="fullscreen"></iframe>
+  <h1>MSH Viewer — iOS iFrame Variations Test</h1>
+  <p class="lead">Open this single file on iPhone 16 (Safari &amp; Chrome). Each card logs <code>load</code>/<code>error</code> and tests a different iframe attribute or WebKit compositing hint.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const BASE_URL = "https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4&embed=1";
+    const NO_EMBED_URL = "https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4";
+
+    const variations = [
+      { id: "v1", name: "1. Baseline (no extras)", src: BASE_URL, attrs: {} },
+      { id: "v2", name: "2. loading=eager + allow all", src: BASE_URL, attrs: { loading: "eager", allow: "fullscreen; xr-spatial-tracking; accelerometer; gyroscope; autoplay" } },
+      { id: "v3", name: "3. referrerPolicy=no-referrer", src: BASE_URL, attrs: { referrerpolicy: "no-referrer", allow: "fullscreen" } },
+      { id: "v4", name: "4. referrerPolicy=origin", src: BASE_URL, attrs: { referrerpolicy: "origin", allow: "fullscreen" } },
+      { id: "v5", name: "5. sandbox (scripts+same-origin)", src: BASE_URL, attrs: { sandbox: "allow-scripts allow-same-origin", allow: "fullscreen" } },
+      { id: "v6", name: "6. sandbox (+popups+forms+modals)", src: BASE_URL, attrs: { sandbox: "allow-scripts allow-same-origin allow-popups allow-forms allow-modals", allow: "fullscreen" } },
+      { id: "v7", name: "7. sandbox WITHOUT allow-same-origin", src: BASE_URL, attrs: { sandbox: "allow-scripts allow-popups", allow: "fullscreen" } },
+      { id: "v8", name: "8. Without &embed=1 param", src: NO_EMBED_URL, attrs: { allow: "fullscreen" } },
+      { id: "v9", name: "9. Cache-busting query param", src: BASE_URL + "&iosTest=1", attrs: { allow: "fullscreen" } },
+      { id: "v10", name: "10. translateZ(0) GPU layer", src: BASE_URL, attrs: { allow: "fullscreen" }, boxClass: "v-gpu" },
+      { id: "v11", name: "11. isolation: isolate", src: BASE_URL, attrs: { allow: "fullscreen" }, boxClass: "v-isolate" },
+      { id: "v12", name: "12. Fixed px width/height", src: BASE_URL, attrs: { allow: "fullscreen" }, boxClass: "v-fixed-px" },
+      { id: "v13", name: "13. Scrollable box (-webkit-overflow)", src: BASE_URL, attrs: { allow: "fullscreen" }, boxClass: "v-scroll" },
+      { id: "v14", name: "14. JS-injected iframe (post-DOM)", src: BASE_URL, attrs: { allow: "fullscreen" }, delayed: true },
+      { id: "v15", name: "15. srcdoc meta-refresh bridge", src: "SRC_DOC_META", attrs: { allow: "fullscreen" } },
+      { id: "v16", name: "16. srcdoc JS location.replace", src: "SRC_DOC_JS", attrs: { allow: "fullscreen" } }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    variations.forEach(v => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head">
+          <strong>${v.name}</strong>
+          <span class="status" id="st-${v.id}">waiting...</span>
+        </div>
+        <div class="frame-box ${v.boxClass || ""}" id="box-${v.id}"></div>
+      `;
+      grid.appendChild(card);
+
+      const box = card.querySelector(`#box-${v.id}`);
+      const status = card.querySelector(`#st-${v.id}`);
+
+      const mount = () => {
+        const iframe = document.createElement("iframe");
+        iframe.title = v.name;
+        Object.entries(v.attrs).forEach(([k, val]) => iframe.setAttribute(k, val));
+
+        if (v.src === "SRC_DOC_META") {
+          iframe.srcdoc = `<!doctype html><html><head><meta http-equiv="refresh" content="0;url=${BASE_URL}"></head><body></body></html>`;
+        } else if (v.src === "SRC_DOC_JS") {
+          iframe.srcdoc = `<!doctype html><html><body><script>location.replace(${JSON.stringify(BASE_URL)});<\/script></body></html>`;
+        } else {
+          iframe.src = v.src;
+        }
+
+        iframe.addEventListener("load", () => {
+          status.textContent = "load fired";
+          status.style.color = "#7ee787";
+        });
+        iframe.addEventListener("error", () => {
+          status.textContent = "error fired";
+          status.style.color = "#ff7b72";
+        });
+
+        box.appendChild(iframe);
+        status.textContent = "loading...";
+      };
+
+      if (v.delayed) {
+        setTimeout(mount, 800);
+      } else {
+        mount();
+      }
+    });
+  </script>
 </body>
 </html>
