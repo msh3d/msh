@@ -938,17 +938,26 @@
     </div>
 
     <!-- Embedded 3D Viewer Frame -->
-    <div class="viewer-embed-wrapper">
-      <iframe
-        src="https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4&amp;embed=1"
-        title="MSH Real View 3D Model Embed"
-        loading="eager"
-        allow="fullscreen"></iframe>
-      <div class="viewer-embed-fallback">
-        <span>Blank on iPhone?</span>
-        <a href="https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4&amp;embed=1" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding:8px 16px;font-size:12px;">Open 3D Viewer</a>
-      </div>
+    <div class="viewer-embed-wrapper" id="viewerEmbed">
+  <iframe
+    id="viewerIframe"
+    src="https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4&amp;embed=1"
+    title="MSH Real View 3D Model Embed"
+    loading="eager"
+    allow="fullscreen"></iframe>
+
+  <div class="viewer-poster" id="viewerPoster">
+    <img src="og-image.png" alt="MSH Real View 3D Preview">
+    <div class="viewer-poster-overlay">
+      <span class="viewer-badge">MSH Real View · 3D</span>
+      <a
+        href="https://msh-viewer-app.onrender.com/?model=503187a8-abd1-4fbe-8746-4a780f56b3a4&amp;embed=1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gold">Launch Interactive 3D</a>
     </div>
+  </div>
+</div>
 
     <div class="plugin-grid">
       <div class="plugin-card">
